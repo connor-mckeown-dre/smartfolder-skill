@@ -241,6 +241,12 @@ Phase-1 exploration, and by asking (AskUserQuestion works well here). The dials:
    stand?")?
 4. **Enforcement posture.** Should integrity machinery *offer* (advisory, non-blocking) or *gate*
    (hard checks before work proceeds)?
+   *Transport is a separate question, asked only where it is live:* how do the files reach everyone —
+   a sync client, or **git** (`assets/kit/05_Git/`)? Git is a substrate, not a stronger posture: a
+   folder that needed an advisory tripwire still needs one after it moves to git. Ask only when the
+   folder has contributors who find the sync client to be friction, or when "what did this say when
+   we decided?" is a real question. It assumes a coding-agent harness that can run `pull` / `commit`
+   / `push`; with no agent and no git users among the writers, it is a downgrade, not an upgrade.
 5. **Authority model.** Raw files only? Hand-authored primary notes that must stay primary and be
    kept in sync? Volatile facts needing a single dated source-of-truth surface?
 6. **Audience and tone.** Who reads the guides — and how plain must the language be?

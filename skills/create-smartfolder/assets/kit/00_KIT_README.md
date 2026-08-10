@@ -43,6 +43,11 @@ root paths, folder-name conventions, and ignore-lists adapted to the target fold
 | `03_Operational/Example_REVIEW_QUEUE.md` | Mute-and-record queue for flagged drift | Hard gate + multiple non-owner users |
 | `03_Operational/Example_SESSION_FLAGS.md` | Person-addressed notification register ("next time X is here, tell or ask them Y"): identity-matched delivery, headline-then-detail, delivery stamps, escalation | Several people use the folder across sessions — conditional on the writers-and-users dial showing collaborative use; never offered to single-writer folders |
 | `04_Generator/gen_readmes.py` + `GENERATOR_NOTES.md` | The archive precedent's working guide generator (verbatim — adapt its roots/thresholds) + the pattern it implements | Large trees (hundreds of folders) |
+| `05_Git/GIT_SPECIES_NOTES.md` | The git-backed transport pattern: what git subsumes, the three caveats and how each closes, the residual risk it does **not** close, and its warranted/overkill conditions | Read first if any `05_Git` artifact is being considered |
+| `05_Git/git_state_check.py` | Git-state tripwire: `check` reports UNCOMMITTED / UNPUSHED / BEHIND; `preflight` catches oversize and confidential-looking paths before a push | Git-backed folders — it catches the failure git *introduces*, work stranded on one machine |
+| `05_Git/Example_Root_Git_Section.md` | The transport block for the root manual (four rules the assistant runs unasked) + which existing sections git makes stale | Same; deposited at conversion time |
+| `05_Git/Example_Git_Protocol.md` | Meta-folder procedure: setup, session loop, markdown-vs-binary conflicts, push rejections, recovery | Same |
+| `05_Git/Example_gitignore` + `Example_gitattributes` | SmartFolder-shaped exclusions (each carrying its reason) and binary / line-ending handling | Same |
 
 ## Escalation logic, in one line each
 
@@ -59,3 +64,12 @@ markers** (04) protect *generated guides* from being overwritten on re-runs — 
 not drift detection. The drift-disposition matrix (03) is the hard gate's companion reference, and
 the advisory tier's four-option offer is its deliberately casual counterpart, not a lesser version
 awaiting upgrade.
+
+A fourth (05) sits **underneath** the ladder rather than on it: **git as the transport layer.** It is
+not a stronger posture than the hard gate — it is a history-and-sync substrate, and a git-backed
+folder still needs whichever posture dial 4 called for. Read dial 4 unchanged, then ask the transport
+question separately. Its real argument is mechanical: git natively supplies the pre-move backup, the
+move log, and the content-hash verification that non-negotiable #2 otherwise builds by hand. Its real
+cost is that it assumes a coding-agent harness that can actually run `pull` / `commit` / `push`, and
+it does **not** close the risk of someone editing without ever committing. Start at
+`05_Git/GIT_SPECIES_NOTES.md`, which states both plainly.

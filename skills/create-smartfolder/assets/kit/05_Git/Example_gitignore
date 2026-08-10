@@ -1,0 +1,70 @@
+# Example .gitignore for a git-backed SmartFolder
+#
+# Contributed by Connor McKeown to the SmartFolder Skill kit, (c) 2026 Paul Hess. CC BY 4.0.
+# ADAPT, DO NOT TRANSPLANT. Folder names below follow the kit's conventions; yours differ.
+#
+# House rule worth keeping: every pattern carries a comment saying WHY. An unexplained
+# exclusion is how a document silently stops reaching remote contributors, and nobody
+# discovers it until they ask a question the library should have been able to answer.
+
+# ── Backups that git replaces ────────────────────────────────────────────────
+# Pre-move tarballs from the skill's backup-first rule. The commit history and the
+# remote now serve that purpose, and tarballs of the tree are large binary blobs that
+# stay in the pack forever. Anything at or above 100 MB is rejected by the host outright.
+# Keep them on local disk; do not delete them, and do not extend them.
+_Meta/*.tgz
+_Meta/*.tar.gz
+_Meta/*.zip
+_Meta/backups/
+
+# ── Never leaves the machine ─────────────────────────────────────────────────
+# Staging for hand deletion. Never read, never reconciled against, and it has no
+# business on a shared remote. Note the consequence: staging a file here removes it
+# from every other clone at their next pull.
+_MANUAL_DELETE/
+
+# ── Licensed or confidential material ────────────────────────────────────────
+# ADAPT. Anything held under a license that does not permit redistribution.
+# Pushing to a remote IS redistribution, and a private repository does not change that:
+# access is scoped by platform permission, not by license terms.
+# Keep the chapter's guides and structure syncing; exclude only the volumes themselves,
+# so the library still routes people to material it cannot carry.
+# 05_Licensed_Reference/Volumes/*
+# !05_Licensed_Reference/Volumes/.keep
+
+# ── Locks and per-machine state ──────────────────────────────────────────────
+# The courtesy lock is a signal between people sharing a sync folder, not a fact about
+# the library. Each clone holding its own lock state is correct; merging locks is not.
+_Inbox/INBOX_LOCK.local.md
+
+# Per-machine agent settings, never shared.
+.claude/settings.local.json
+.claude/*.local.json
+
+# ── OS and application noise ─────────────────────────────────────────────────
+.DS_Store
+._*
+Icon?
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+# Office lock files: created while a document is open, meaningless once closed.
+~$*
+.~lock.*
+# Sync-client conflict artifacts. If one appears, resolve it by hand; never commit it.
+*conflicted copy*
+*Conflicted Copy*
+
+# ── Python (kit scripts, any analysis the folder carries) ────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ── Empty-folder preservation ────────────────────────────────────────────────
+# Git tracks files, not directories, so a scaffolded tree with empty chapters
+# collapses on a fresh clone unless each empty folder holds a marker file.
+# Put a .keep in every empty folder, and make sure nothing above ever ignores it.
+!**/.keep

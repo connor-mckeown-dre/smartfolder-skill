@@ -5,6 +5,37 @@ The skill turns a folder of files into a SmartFolder — a self-describing,
 self-maintaining knowledge layer over your real files. Install and docs:
 [README](README.md) · [Latest release](https://github.com/idea2go2go/smartfolder-skill/releases/latest)
 
+## Unreleased — fork addition, 2026-08-10
+
+**Not an upstream release.** Added in the `connor-mckeown-dre` fork and not reviewed by the
+maintainer. Kept separate from the version history below so a merge can drop or reshape it whole.
+
+- **Git as a transport layer for SmartFolders (`assets/kit/05_Git/`).** A folder can now use git
+  instead of a consumer sync client to move files between people and hold their version history.
+  This matters most for contributors who cannot or will not install the sync client, and for folders
+  where "what did this say when we decided?" is a real question.
+
+  The argument is mechanical rather than a preference: git natively supplies the pre-move backup, the
+  move log, and the content-hash verification that non-negotiable #2 otherwise builds by hand.
+
+  Documented as a **substrate, not a fourth rung** on the advisory-to-gate ladder. A git-backed
+  folder still needs whichever enforcement posture dial 4 called for; the two questions are
+  orthogonal, and treating git as "stronger than the hard gate" produces bad builds.
+
+  Ships with a tested tripwire (`git_state_check.py`) for the failure git *introduces* — work
+  committed nowhere, or pushed nowhere, which leaves every other clone silently stale — plus the root
+  manual block, the meta-folder procedure, and ignore / attribute exemplars.
+
+  Names two things it does **not** solve: someone who edits and never commits (a compliance problem
+  rather than a technical one, and automating the commit destroys the history's value), and the
+  bridge machine that straddles both transports during a migration.
+
+  Provenance per CONTRIBUTING: pulled from a ~95-file regulatory reference library that made the
+  switch on 2026-08-10. Fictionalized.
+
+  Open questions for the maintainer are recorded at the end of `05_Git/GIT_SPECIES_NOTES.md` rather
+  than decided here.
+
 ## v6.3.0 — 2026-08-05
 
 Five improvements, in plain terms:

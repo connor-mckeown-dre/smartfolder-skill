@@ -1,0 +1,50 @@
+# Example .gitattributes for a git-backed SmartFolder
+#
+# Contributed by Connor McKeown to the SmartFolder Skill kit, (c) 2026 Paul Hess. CC BY 4.0.
+# ADAPT the extension lists to what the folder actually holds.
+#
+# A SmartFolder is a knowledge layer of markdown sitting over source documents that are
+# usually binary. Those two halves want opposite treatment, and getting it wrong is not
+# symmetrical: a mangled markdown file is a bad diff, a mangled PDF is unrecoverable
+# corruption of a document somebody depends on.
+
+# ── The knowledge layer: normalize, so edits diff ───────────────────────────
+# Without this, an edit made on Windows and an edit made on macOS or Linux to the same
+# _README.md produce a whole-file rewrite instead of a two-line diff, which destroys
+# both review and blame.
+*.md            text eol=lf
+*.csv           text eol=lf
+*.tsv           text eol=lf
+*.py            text eol=lf
+*.txt           text eol=lf
+*.json          text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+
+# ── Source documents: binary, never merged, never converted ─────────────────
+# Marking these binary stops git from attempting line-ending conversion or a textual
+# merge on a file where either would corrupt it. Under the write-once convention these
+# are added and superseded rather than rewritten, so they should not accumulate
+# revisions in the pack. If yours do, revisit the convention before revisiting this file.
+*.pdf    binary
+*.xlsx   binary
+*.xlsm   binary
+*.xls    binary
+*.docx   binary
+*.doc    binary
+*.pptx   binary
+*.dwg    binary
+*.rvt    binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.zip    binary
+*.tgz    binary
+
+# ── Host language statistics ────────────────────────────────────────────────
+# Optional and purely cosmetic: without it, a folder holding one fee-model script gets
+# reported as a Python project. Says what the repository actually is at a glance.
+*.md   linguist-documentation
+*.pdf  linguist-vendored

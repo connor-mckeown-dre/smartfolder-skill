@@ -304,8 +304,10 @@ Working artifacts drawn from the three precedents ship with this skill: the inte
 change-tracking scripts, a guide generator, an inbox workflow and lock file, a drift-disposition
 matrix, and growth menu / owner letter / owner guide / status board /
 decision log / review queue / operations hub / synthesis / guide / sidecar exemplars. Integrity
-machinery comes in **three species** — the advisory tripwire (offers), the hard gate (blocks), and
-the generator's content-hash markers (protect generated guides from regeneration) — and the matrix
+machinery comes in **four species** — the advisory tripwire (offers), the hard gate (blocks), the
+generator's content-hash markers (protect generated guides from regeneration), and git as the
+transport layer (`05_Git/`, which supplies history and attribution *beneath* whichever posture dial 4
+chose, rather than being a stronger posture itself) — and the matrix
 is the hard gate's companion reference, not a rung the advisory tier is climbing toward. **Start from
 `assets/kit/00_KIT_README.md`**, which maps each artifact to the diagnostic dials that warrant it.
 Kit artifacts are **starting points to adapt, never to transplant wholesale**: the markdown
